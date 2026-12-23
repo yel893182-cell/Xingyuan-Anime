@@ -56,7 +56,9 @@
   $("searchForm").addEventListener("submit",e=>{e.preventDefault();searchAnime($("searchInput").value);});
   $("langBtn").addEventListener("click",setLanguage);$("menuBtn").addEventListener("click",()=>document.querySelector(".main-nav")?.classList.toggle("show"));
   document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav")?.classList.remove("show")));
-  $("seasonTabs").addEventListener("click",e=>{const b=e.target.closest("[data-season]");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));loadFeatured(b.dataset.season);});
+  const seasonButtons=[...document.querySelectorAll("#seasonTabs [data-season]")];
+  seasonButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("active"))));
+  $("seasonTabs").addEventListener("click",e=>{const b=e.target.closest("[data-season]");if(!b)return;seasonButtons.forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});loadFeatured(b.dataset.season);});
   $("closeModal").onclick=closeDetail;$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))closeDetail();});
   $("favoriteBtn").onclick=()=>{if(!state.current)return;toggleSaved(state.current);$("favoriteBtn").textContent=isSaved(state.current.id)?t("removeFavorite"):t("addFavorite");renderLibrary();toast(isSaved(state.current.id)?t("saved"):t("unsaved"));};
   $("openPlayer").onclick=()=>{if(state.current){closeDetail();openPlayer(state.current);}};
