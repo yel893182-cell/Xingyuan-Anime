@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101a">
+  <meta name="description" content="XingYuan Anime — Discover anime, explore stories and watch with your own authorized video sources.">
+  <title>XingYuan"Anime" — Anime Universe</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link rel="preconnect" href="https://s4.anilist.co">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="XingYuan Anime home"><span class="brand-mark">✦</span><span>XingYuan<span class="brand-accent">"Anime"</span><small>YOUR ANIME UNIVERSE</small></span></a>
+    <nav class="main-nav"><a href="#home" data-i18n="navHome">首页</a><a href="#discover" data-i18n="navDiscover">发现</a><a href="#trending" data-i18n="navTrending">排行榜</a><a href="#library" data-i18n="navLibrary">收藏</a></nav>
+    <div class="top-actions"><button class="icon-btn" id="langBtn" aria-label="Switch language">EN</button><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span><span data-i18n="heroEyebrow">探索你的下一段故事</span></div>
+        <h1><span data-i18n="heroTitleA">进入</span><em> Anime</em><br><span data-i18n="heroTitleB">的无限宇宙。</span></h1>
+        <p data-i18n="heroText">发现新番、重温经典，在属于你的星空里收藏每一个故事。</p>
+        <div class="hero-actions"><a class="primary-btn" href="#discover" data-i18n="exploreNow">开始探索 <span>↗</span></a><a class="text-btn" href="#trending" data-i18n="seeRanking">查看排行榜</a></div>
+        <div class="hero-stats"><div><b>∞</b><span data-i18n="statAnime">动漫世界</span></div><div><b>2</b><span data-i18n="statLanguages">界面语言</span></div><div><b>✦</b><span data-i18n="statStories">精彩故事</span></div></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-glow"></div><div class="hero-poster"><img id="heroImage" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx.media-placeholder.jpg" alt="Featured anime artwork"><div class="poster-shade"></div><div class="poster-caption"><span>FEATURED UNIVERSE</span><b id="heroAnimeTitle">Discover something wonderful</b></div></div><div class="floating-note">✧ <span>STORIES BEYOND STARS</span></div></div>
+    </section>
+    <section class="search-panel" id="discover"><div><span class="section-kicker">DISCOVER / 01</span><h2 data-i18n="discoverTitle">发现你喜欢的动漫</h2></div><form id="searchForm" class="search-form"><span>⌕</span><input id="searchInput" autocomplete="off" placeholder="搜索动漫名称 / Search anime..." aria-label="Search anime"><button type="submit" data-i18n="search">搜索</button></form></section>
+    <section class="content-section"><div class="section-heading"><div><span class="section-kicker">PICKED FOR YOU</span><h2 data-i18n="trendingTitle">人气精选</h2></div><div class="tabs" id="seasonTabs"><button class="tab active" data-season="TRENDING" data-i18n="tabTrending">人气</button><button class="tab" data-season="POPULAR" data-i18n="tabPopular">热门</button><button class="tab" data-season="THIS_SEASON" data-i18n="tabSeason">本季</button></div></div><div id="featuredGrid" class="anime-grid"><div class="loading-state">✦ Loading anime universe...</div></div></section>
+    <section class="content-section" id="trending"><div class="section-heading"><div><span class="section-kicker">TOP RATED / 02</span><h2 data-i18n="rankingTitle">口碑排行榜</h2></div><span class="muted" data-i18n="rankingSub">来自 AniList 动漫资料</span></div><div id="rankingGrid" class="anime-grid compact-grid"><div class="loading-state">Loading...</div></div></section>
+    <section class="content-section" id="library"><div class="section-heading"><div><span class="section-kicker">YOUR COLLECTION / 03</span><h2 data-i18n="libraryTitle">我的收藏</h2></div><span class="muted" data-i18n="librarySub">保存在当前设备</span></div><div id="libraryGrid" class="anime-grid"><div class="empty-state" data-i18n="emptyLibrary">还没有收藏，去发现喜欢的动漫吧。</div></div></section>
+    <section class="content-section history-section"><div class="section-heading"><div><span class="section-kicker">CONTINUE EXPLORING</span><h2 data-i18n="historyTitle">最近浏览</h2></div></div><div id="historyGrid" class="anime-grid"></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">✦</span><span>XingYuan<span class="brand-accent">"Anime"</span><small>YOUR ANIME UNIVERSE</small></span></a><p data-i18n="footerNote">动漫资料由 AniList 提供。视频播放需要你自行添加有权使用的媒体地址。</p><span>© <span id="year"></span> XingYuan"Anime"</span></footer>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true"><article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><button class="close-btn" id="closeModal" aria-label="Close">×</button><div class="detail-cover"><img id="detailCover" alt=""></div><div class="detail-body"><span class="section-kicker" id="detailMeta">ANIME DETAILS</span><h2 id="detailTitle"></h2><p class="detail-native" id="detailNative"></p><div class="detail-tags" id="detailTags"></div><p class="detail-description" id="detailDescription"></p><div class="detail-actions"><button class="primary-btn" id="openPlayer" data-i18n="openPlayer">打开播放器 ↗</button><button class="secondary-btn" id="favoriteBtn" data-i18n="addFavorite">♡ 收藏</button></div><div class="episode-box"><h3 data-i18n="episodesTitle">剧集 / 播放源</h3><p data-i18n="episodeHint">AniList 提供作品资料，不提供视频文件。请添加你拥有播放权的 MP4 或 M3U8 地址。</p><div id="episodeList" class="episode-list"></div></div></div></article></div>
+  <div class="player-modal" id="playerModal" aria-hidden="true"><div class="player-shell"><div class="player-head"><div><span class="section-kicker">XINGYUAN PLAYER</span><h2 id="playerTitle">Now Playing</h2></div><button class="close-btn" id="closePlayer" aria-label="Close">×</button></div><video id="videoPlayer" controls playsinline crossorigin="anonymous"></video><div class="player-controls"><label for="sourceUrl" data-i18n="sourceLabel">媒体地址</label><input id="sourceUrl" placeholder="https://example.com/video.m3u8"><button class="primary-btn" id="loadSource" data-i18n="loadSource">加载播放</button></div><p class="player-help" data-i18n="playerHelp">仅使用你拥有授权或合法访问权限的媒体地址。视频服务器必须允许跨域访问（CORS）。</p><div id="playerStatus" class="player-status" role="status"></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

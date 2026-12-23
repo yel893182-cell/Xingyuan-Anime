@@ -1,17 +1,45 @@
-# XingYuan-Anime
+# XingYuan"Anime"
 
-XingYuan-Anime 是一个轻量、纯静态的动漫资源浏览与播放站点。
+A bilingual, responsive anime discovery and player frontend for GitHub Pages.
 
-## 本地预览
+## Features
+- Anime search, trending, popular and top-rated lists via the AniList GraphQL API
+- Anime detail modal with synopsis, genres, year and format
+- Chinese / English interface
+- Local watchlist and recently viewed history (browser localStorage)
+- MP4 and HLS (.m3u8) playback using native video / HLS.js
+- Responsive Japanese-anime-inspired dark visual theme
 
-在仓库根目录启动任意静态服务器，例如：
+## Deploy to GitHub Pages
+1. Create a public repository named `XingYuan-Anime`.
+2. Upload `index.html`, `style.css`, `app.js`, `config.js`, `README.md` and the `assets` folder to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Select branch `main` and folder `/ (root)`, then Save.
+6. Your site will be available at `https://YOUR-USERNAME.github.io/XingYuan-Anime/`.
 
-```bash
-python3 -m http.server 8080
+No build step or server is required.
+
+## Video sources
+AniList provides metadata, not video files. Add authorized sources in `config.js`:
+
+```js
+window.XY_CONFIG = {
+  anilistEndpoint: "https://graphql.anilist.co",
+  videoSources: [
+    {
+      animeId: 12345,
+      episode: "01",
+      label: "Official Episode 1",
+      url: "https://your-authorized-host.example/video.m3u8"
+    }
+  ]
+};
 ```
 
-然后访问 `http://localhost:8080`。
+The video host must permit browser playback and CORS. Do not add unauthorized or pirated streams. Public GitHub Pages repositories expose their contents; never put private API keys or secrets in client-side files.
 
-## 部署
-
-推送到 `main` 分支后，GitHub Actions 会使用 Pages 工作流部署根目录中的 `index.html`。
+## Notes
+- AniList API availability and rate limits are controlled by AniList.
+- Watchlist and history are stored only in the current browser.
+- This is a static frontend; it does not include a private backend, accounts, server-side scraping, or hosted video files.
