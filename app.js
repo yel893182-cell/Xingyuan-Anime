@@ -54,8 +54,8 @@
   function addHistoryDummy(){renderGrid("historyGrid",history(),"");}
   function toast(msg){const n=$("toast");n.textContent=msg;n.classList.add("show");setTimeout(()=>n.classList.remove("show"),1900);}
   $("searchForm").addEventListener("submit",e=>{e.preventDefault();searchAnime($("searchInput").value);});
-  $("langBtn").addEventListener("click",setLanguage);$("menuBtn").addEventListener("click",()=>$("main-nav")?.classList.toggle("show"));
-  document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("main-nav")?.classList.remove("show")));
+  $("langBtn").addEventListener("click",setLanguage);$("menuBtn").addEventListener("click",()=>document.querySelector(".main-nav")?.classList.toggle("show"));
+  document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav")?.classList.remove("show")));
   $("seasonTabs").addEventListener("click",e=>{const b=e.target.closest("[data-season]");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));loadFeatured(b.dataset.season);});
   $("closeModal").onclick=closeDetail;$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))closeDetail();});
   $("favoriteBtn").onclick=()=>{if(!state.current)return;toggleSaved(state.current);$("favoriteBtn").textContent=isSaved(state.current.id)?t("removeFavorite"):t("addFavorite");renderLibrary();toast(isSaved(state.current.id)?t("saved"):t("unsaved"));};
